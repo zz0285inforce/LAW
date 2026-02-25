@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>錠嵂保險經紀人 - 業務同仁專區登入</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #cc4b53; /* 品牌紅 */
+            --primary-red-hover: #b03a42;
+            --bg-color: #f4f6f9;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: #dddddd;
+            --btn-gray: #757575;
+            --btn-gray-hover: #5c5c5c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            width: 95%;
+            margin: 40px auto;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* 左側資訊區塊 (簡化示意) */
+        .info-panel {
+            flex: 1.2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .logo-area {
+            grid-column: 1 / -1;
+            margin-bottom: 20px;
+        }
+
+        .logo-area h1 {
+            color: var(--primary-red);
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-section h3 {
+            font-size: 18px;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-red);
+            padding-left: 10px;
+        }
+
+        .link-list {
+            list-style: none;
+        }
+
+        .link-list li {
+            margin-bottom: 10px;
+        }
+
+        .link-btn {
+            display: block;
+            background-color: #df686f;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .link-btn:hover {
+            background-color: var(--primary-red-hover);
+        }
+
+        /* 右側登入卡片區塊 */
+        .login-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .login-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 450px;
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header h2 {
+            font-size: 24px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .login-header i {
+            color: var(--primary-red);
+            margin-right: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(204, 75, 83, 0.1);
+        }
+
+        .captcha-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .captcha-group input {
+            flex: 1;
+        }
+
+        .captcha-img {
+            width: 120px;
+            background-color: #eee;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            letter-spacing: 5px;
+            color: #555;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,.5) 10px, rgba(255,255,255,.5) 20px);
+            user-select: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-red);
+            color: white;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-red-hover);
+            box-shadow: 0 5px 15px rgba(204, 75, 83, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-action {
+            background-color: var(--btn-gray);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-action:hover {
+            background-color: var(--btn-gray-hover);
+        }
+
+        /* 響應式設定：螢幕寬度小於 900px 時改為上下排列 */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                gap: 40px;
+                margin: 20px auto;
+            }
+            .info-panel, .login-panel {
+                width: 100%;
+            }
+            .login-card {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="info-panel">
+            <div class="logo-area">
+                <h1><i class="fas fa-building"></i> 錠嵂保險經紀人</h1>
+            </div>
+            
+            <div class="info-section">
+                <h3>數位學習專區</h3>
+                <ul class="link-list">
+                    <li><a href="#" class="link-btn" style="background-color: #5b9bd5;"><i class="fas fa-laptop-code"></i> 數位學習平台</a></li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3>Inforce APP</h3>
+                <ul class="link-list">
+                    <li><a href="#" class="link-btn" style="background-color: #333;"><i class="fab fa-google-play"></i> Google Play</a></li>
+                    <li><a href="#" class="link-btn" style="background-color: #333;"><i class="fab fa-apple"></i> App Store</a></li>
+                </ul>
+            </div>
+
+            <div class="info-section" style="grid-column: 1 / -1;">
+                <h3>保險業務相關連結</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;">
+                    <a href="#" class="link-btn"><i class="fas fa-info-circle"></i> 現代保險</a>
+                    <a href="#" class="link-btn"><i class="fas fa-globe"></i> 金融智慧網</a>
+                    <a href="#" class="link-btn"><i class="fas fa-home"></i> 保險事業發展中心</a>
+                    <a href="#" class="link-btn"><i class="fas fa-users"></i> 人壽保險同業公會</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-panel">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2><i class="fas fa-user-circle"></i> 業務同仁專區登入</h2>
+                </div>
+                
+                <form action="#" method="POST">
+                    <div class="input-group">
+                        <input type="text" placeholder="業務代號" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" placeholder="密碼" required>
+                    </div>
+                    
+                    <div class="input-group captcha-group">
+                        <input type="text" placeholder="驗證碼" required>
+                        <div class="captcha-img">7045</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit">登入</button>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-action">變更/忘記密碼</button>
+                        <button type="button" class="btn btn-action">帳號啟用</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
